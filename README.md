@@ -38,7 +38,7 @@ tests/                   unit tests
 
 ## Data
 
-All data come from the authors' replication package, [openICPSR E201303V1](https://www.openicpsr.org/openicpsr/project/201303/view), which redistributes public data from Porter and Zona (1999), Wachs and Kertész (2019) and Chassang et al. (2022). The Japanese national file was reduced from 2.5 GB to the columns used here; `scripts/prepare_data.py` documents every step.
+All data come from the authors' replication package, [openICPSR E201303V1](https://www.openicpsr.org/openicpsr/project/201303/view), which redistributes public data from Porter and Zona (1999), Wachs and Kertész (2019) and Chassang et al. (2022). The Japanese national file was reduced from 2.5 GB to the columns used here. `scripts/prepare_data.py` documents every step.
 
 ## Reproducing
 
