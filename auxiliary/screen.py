@@ -35,20 +35,22 @@ def trim(d, h):
     return d[(d["difference_bid"] > -h) & (d["difference_bid"] < h)].copy()
 
 
-def run_screen(d, h, cluster=None):
+def run_screen(d, h, cluster=None, controls=""):
     """For each bin, regress 1{Delta in bin} on the ``winning`` dummy.
 
     Standard errors are heteroskedasticity-robust (HC1, Stata's ``robust``)
-    unless ``cluster`` names a column to cluster on.
+    unless ``cluster`` names a column to cluster on. ``controls`` is an
+    optional formula term added to the regression, e.g. ``"C(n_bidders)"``.
     """
+    formula = "y ~ winning" + (f" + {controls}" if controls else "")
     d = trim(d, h)
     rows = []
     for label, x, in_bin in grid(h):
         d["y"] = in_bin(d["difference_bid"]).astype(float)
         if cluster is None:
-            fit = smf.ols("y ~ winning", d).fit(cov_type="HC1")
+            fit = smf.ols(formula, d).fit(cov_type="HC1")
         else:
-            fit = smf.ols("y ~ winning", d).fit(
+            fit = smf.ols(formula, d).fit(
                 cov_type="cluster", cov_kwds={"groups": d[cluster]}
             )
         b, se = fit.params["winning"], fit.bse["winning"]
